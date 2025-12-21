@@ -2,35 +2,101 @@
 
 ## Project Overview
 
-Proyek ini bertujuan untuk menganalisis faktor-faktor yang berkaitan dengan **rating anime (Score)** pada platform MyAnimeList menggunakan pendekatan **data analysis dan machine learning**.
+Project ini berfokus pada eksplorasi dan analisis data MyAnimeList (MAL) untuk memahami pola rating, popularitas anime, genre, serta faktor-faktor yang memengaruhi penilaian pengguna. Project ini dibuat sebagai latihan analisis data sekaligus portofolio pembelajaran.
 
-Analisis dilakukan untuk menjawab pertanyaan utama:
-
-* Apakah popularitas berbanding lurus dengan kualitas anime?
-* Faktor apa saja yang paling berkontribusi terhadap score anime?
-* Apakah model non-linear memberikan performa yang lebih baik dibandingkan model linear?
+Secara sederhana: ini bukan project pamer. Ini project latihan serius untuk mengasah logika analisis, pemahaman data, dan disiplin kerja.
 
 Dataset yang digunakan merupakan dataset publik MyAnimeList yang mencakup informasi skor, popularitas, engagement pengguna, serta atribut kategori anime.
 
 ---
 
-## Analysis Pipeline
+## Tujuan Project
 
-Proyek ini mengikuti alur analisis data yang sistematis sebagai berikut:
+* Memahami struktur dan karakteristik dataset MyAnimeList
 
-1. Data Loading & Inspection
-2. Data Cleaning & Preprocessing
+* Melakukan pembersihan data (data cleaning) secara sistematis
+
+* Melakukan eksplorasi data (EDA) untuk menemukan pola tersembunyi
+
+* Melatih kemampuan analisis data berbasis pertanyaan, bukan asumsi
+
+* Menjadi pondasi untuk analisis yang lebih kompleks ke depannya
+
+---
+
+### Dataset
+
+Dataset yang digunakan berasal dari MyAnimeList (MAL) dan berisi informasi seperti:
+
+* Judul anime
+
+* Skor / rating
+
+* Jumlah user yang memberi rating
+
+* Genre
+
+* Tipe anime (TV, Movie, OVA, dll)
+
+* Status dan metadata lainnya
+
+Dataset ini bersifat publik dan digunakan hanya untuk keperluan pembelajaran.
+
+---
+
+### Tools yang Digunakan
+
+Python
+
+Pandas
+
+NumPy
+
+Matplotlib / Seaborn
+
+Jupyter Notebook
+
+---
+
+### Tahapan Analisis
+
+1. Data Understanding
+   * Memahami kolom, tipe data, serta makna setiap variabel. Di tahap ini banyak kebingungan muncul, dan itu normal.
+
+2. Data Cleaning
+
+   * Menangani missing value
+
+   * Menghapus data tidak relevan
+
+   * Menyesuaikan tipe data
+
 3. Exploratory Data Analysis (EDA)
-4. Feature Engineering
-5. Regression Modeling
 
-   * Linear Regression (baseline)
-   * Random Forest Regressor
-6. Model Evaluation & Comparison
-7. Feature Importance Analysis
-8. Key Findings & Conclusion
+   * Distribusi rating anime
 
-Pipeline ini dirancang untuk memastikan setiap keputusan analisis memiliki dasar eksplorasi dan evaluasi yang jelas.
+   * Hubungan antara popularitas dan skor
+
+   * Analisis genre
+
+4. Perbandingan tipe anime
+
+5. Insight & Interpretasi
+   Fokus bukan pada grafik yang cantik, tapi pada pertanyaan: "Apa makna angka-angka ini?"
+
+---
+
+### Insight Awal
+
+Beberapa temuan awal:
+
+* Anime populer tidak selalu memiliki rating tertinggi
+
+* Genre tertentu cenderung memiliki rata-rata skor lebih stabil
+
+* Jumlah voter sangat memengaruhi persepsi kualitas
+
+* Insight ini masih bisa berubah seiring pendalaman analisis.
 
 ---
 
@@ -38,8 +104,8 @@ Pipeline ini dirancang untuk memastikan setiap keputusan analisis memiliki dasar
 
 Dua pendekatan regresi digunakan:
 
-* **Linear Regression** sebagai model baseline untuk menguji asumsi hubungan linear.
-* **Random Forest Regressor** untuk menangkap hubungan non-linear dan interaksi antar fitur.
+* **Linear Regression**, metode statistik sederhana memodelkan hubungan garis lurus antar variabel.
+* **Random Forest Regressor** algoritma ensemble canggih berbasis pohon keputusan yang menggabungkan banyak pohon untuk prediksi lebih akurat, tahan overfitting, dan mampu menangani pola non-linear kompleks, seringkali mengungguli Linear Regression pada data yang lebih rumit.
 
 Setiap model dilatih menggunakan dua versi dataset:
 
@@ -50,22 +116,14 @@ Evaluasi dilakukan menggunakan MAE, MSE, dan R² untuk memberikan gambaran perfo
 
 ---
 
-## Key Findings & Conclusion
+## Analisis
 
-* Analisis eksploratif menunjukkan **hubungan linear yang lemah** antara fitur individual (seperti popularity atau members) dengan score anime.
+* Analisis  menunjukkan **hubungan linear yang lemah** antara fitur individual (seperti popularity atau members) dengan score anime.
 
 * **Random Forest secara konsisten mengungguli Linear Regression** (R² ≈ 0.63 vs 0.25–0.32), mengindikasikan bahwa hubungan antar fitur dan score bersifat non-linear.
-
-* **Engagement-related features** seperti *Favorites, Members,* dan *Popularity* mendominasi feature importance. Fitur-fitur ini berperan sebagai **proxy apresiasi pengguna**, bukan indikator kualitas secara langsung.
 
 * Penghapusan outlier **tidak meningkatkan performa model**. Model terbaik justru mempertahankan nilai ekstrem, yang menunjukkan bahwa outlier merepresentasikan informasi valid, bukan noise.
 
 * Anime dengan score tinggi tidak selalu populer, dan sebaliknya. **Popularitas tidak identik dengan kualitas**, sesuai dengan temuan EDA.
 
-* Secara keseluruhan, **model ensemble non-linear lebih cocok** untuk memprediksi rating anime dibandingkan pendekatan linear sederhana pada dataset ini.
-
 ---
-
-## Notes
-
-Proyek ini disusun sebagai bagian dari portofolio analisis data dan machine learning. Fokus utama bukan pada deployment model, melainkan pada **proses analisis, interpretasi, dan pengambilan insight berbasis data**.
